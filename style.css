@@ -1,0 +1,61 @@
+// --- Scan toggle ---
+let scanning = false;
+
+const iconWrap = document.getElementById("scan-icon-wrap");
+const title = document.getElementById("scan-title");
+const sub = document.getElementById("scan-sub");
+const btn = document.getElementById("scan-btn");
+
+btn.addEventListener("click", () => {
+  scanning = !scanning;
+
+  iconWrap.classList.toggle("scanning", scanning);
+  btn.classList.toggle("scanning", scanning);
+
+  if (scanning) {
+    title.textContent = "Scanning";
+    sub.textContent = "Move around your plot to detect activity";
+    btn.textContent = "Stop scan";
+  } else {
+    title.textContent = "Not scanning";
+    sub.textContent = "Tap start to scan for rice hopper";
+    btn.textContent = "Start scan";
+  }
+});
+
+// --- Pest history ---
+const records = [
+  { date: "May 12, 2025", time: "08:45 AM", status: "High", role: "danger", loc: "North field, block 3" },
+  { date: "May 10, 2025", time: "04:15 PM", status: "Medium", role: "warning", loc: "East field, block 1" },
+  { date: "May 8, 2025", time: "10:30 AM", status: "Scouting", role: "accent", loc: "West field, block 2" },
+  { date: "May 5, 2025", time: "03:20 PM", status: "Medium", role: "warning", loc: "North field, block 3" },
+  { date: "May 3, 2025", time: "11:05 AM", status: "Treated", role: "success", loc: "North field, block 3" },
+  { date: "Apr 30, 2025", time: "09:40 AM", status: "Scouting", role: "accent", loc: "East field, block 1" },
+  { date: "Apr 28, 2025", time: "02:15 PM", status: "Treated", role: "success", loc: "West field, block 2" },
+  { date: "Apr 25, 2025", time: "10:00 AM", status: "Scouting", role: "accent", loc: "North field, block 3" },
+];
+
+const list = document.getElementById("history-list");
+document.getElementById("record-count").textContent = `${records.length} records`;
+
+records.forEach((r) => {
+  const row = document.createElement("div");
+  row.className = "history-row";
+
+  const textCol = document.createElement("div");
+  textCol.className = "history-text";
+  textCol.innerHTML = `
+    <p class="history-date">${r.date} &middot; ${r.time}</p>
+    <p class="history-loc">${r.loc}</p>
+  `;
+
+  const badge = document.createElement("span");
+  badge.className = "badge";
+  badge.textContent = r.status;
+  badge.style.background = `var(--bg-${r.role})`;
+  badge.style.color = `var(--text-${r.role})`;
+
+  row.appendChild(textCol);
+  row.appendChild(badge);
+  list.appendChild(row);
+});
